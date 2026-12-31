@@ -102,6 +102,8 @@ root는 요청을 받으면 먼저 범위와 의존성을 확인한다. 첫 검�
 
 읽기 전용 작업 계약은 파일·Git 수정 금지다. 실제 쓰기 차단은 sandbox를 확인한다. 맞는 read-only 프리셋을 우선한다. workspace-write를 물려받은 일반 역할도 독립 문맥·필요 모델·명시적 수정 금지·읽기 접근을 갖추면 검토할 수 있다. 쓰기 차단을 가장하거나 권한을 넓히지 않는다. 기술적 격리가 사용자 필수 Gate이거나 읽기 자체가 막히면 root에 반환한다.
 
+독립 검토자는 [형식 검증 재실행 기준](../Verification/REVIEW_PROTOCOL.md#reviewer-formal-run)에 따라 필요한 조건을 정한다. 승인된 로컬 검사로 읽기 전용을 지킬 수 있을 때만 직접 실행한다. 임시 파일이나 로그 쓰기가 필요하거나 실행이 제한되면 root가 지정 담당자에게 실행을 맡기거나 직접 결과를 전달한다. 검토를 위해 프리셋·샌드박스 권한을 변경하지 않는다.
+
 ### 대체 배정의 역할 계약
 
 root가 회사용 역할에 대응하는 책임과 금지 사항을 새 문맥에 전달한다. 예를 들어 독립 검토는 `agent_type="default"`, `fork_turns="none"`, `model="gpt-6.3-astra"`, `reasoning_effort="xhigh"`를 지정한다. worker와 tester도 별도 문맥에 [배정표](#1-현재-배정)의 모델과 추론 수준을 각각 명시한다. 역할별 의뢰에는 다음 공통 조건과 해당 역할의 조건을 넣는다.
@@ -126,7 +128,7 @@ root가 회사용 역할에 대응하는 책임과 금지 사항을 새 문맥�
 
 ## 4. Codex 실행 환경
 
-- **Case.** [사례 목록](../Cases/README.md)에서 조건·관측·교정 방법을 직접 대조한다.
+- **Case.** [사례 목록](../Cases/README.md#사례-찾기)에서 배정·조건 변경·실패에 해당하는 근거를 확인한다. 전달 여부가 불확실하면 [직접 인계](../WORKFLOW.md#역할-계약과-위임)한다.
 - **긴 실행.** `exec_command`의 `session_id`는 `write_stdin`, `functions.exec`의 `cell_id`는 `functions.wait`로 기다린다. 담당자·채팅은 `wait_agent`·`wait_threads` 등 해당 도구로 기다린다. [공통 대기·출력](../SKILLS_AND_TOOLS.md#67-긴-실행과-결과-대기)
 - **사용량.** [기록 조건](../TASK_RECORDS_AND_HANDOFFS.md#52-사용량-기록)을 따른다.
 

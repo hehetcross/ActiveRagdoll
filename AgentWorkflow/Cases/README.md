@@ -3,7 +3,7 @@
 ## 사례 찾기
 
 ```shell
-rg --no-heading --glob '!README.md' '^# ' AgentWorkflow/Cases
+rg --no-heading --glob '!README.md' '^# |^조회 단서' AgentWorkflow/Cases
 ```
 
 작업 시작·재실행·인계 또는 예상 밖의 결과가 나왔을 때 관련 조건을 직접 대조한다. 아래 사례는 판별 방법을 설명한다. 별도 관측이 없으면 현재 프로젝트에서 같은 실패가 발생했다고 판단하지 않는다.
@@ -29,12 +29,27 @@ rg --no-heading --glob '!README.md' '^# ' AgentWorkflow/Cases
 - [에디터 입력 초점](pie-input-focus.md)
 - [직렬화 호환성](asset-serialization.md)
 - [자동화 시험 필터](automation-test-filter.md)
+- [자동 측정과 창 포커스](auxiliary-gate-scope-expansion.md#measurement-focus)
 - [성능 측정 구간](usage-cycle-attribution-window.md)
 - [Windows 디렉터리 핸들을 열었는데도 이름을 바꿀 수 있었던 사례](windows-directory-share-delete.md)
 - [Windows ETW 세션의 기록 스레드와 이름 재사용](windows-etw-session-identity.md)
 - [Windows Job의 무결성 수준과 편입 권한](windows-job-integrity-and-assignment.md)
 - [Neon 응답 대기와 취소](neon-print-timeout.md)
 - [Neon 요청 범위 누락](neon-review-request-boundary.md)
+
+## 사례 전달 확인
+
+중요한 업무를 배정하거나 조건을 바꾸기 전에 root는 요청의 작업과 실패 조건을 함께 찾아본다. 실패 뒤에는 담당자가 최초 오류와 실제 입력으로 다시 찾는다. 제목이 비슷해도 적용 조건이 다르면 제외한다. 목록에서 찾은 사례가 현재 프로젝트의 관측을 대신하지 않는다.
+
+| 요청이나 관측 | 확인할 사례와 구분 기준 |
+|---|---|
+| 자동 측정 중 다른 창이 전경으로 올라왔다 | [전경 의존성](auxiliary-gate-scope-expansion.md#measurement-focus)을 확인한다. 실제 키 입력을 시험했다면 [PIE 입력 초점](pie-input-focus.md)을 확인한다. |
+| 지난 빌드의 고정 출력으로 이번 시험을 통과했다 | [출력의 생성 주체](ignored-fixture-output-reuse.md)를 대조한다. 새 파일을 만들었지만 실제 사용 여부가 불명확하면 [소비자 도달](test-fixture-consumer-reachability.md)을 확인한다. |
+| 다른 PC에 측정 자료를 넘겨야 한다 | [보존과 인계](local-preservation-without-handoff.md)를 구분한다. 로컬 보존만 요청했다면 게시하지 않는다. |
+| 기존 구조를 유지해야 하는지 다시 검토한다 | [목적과 수단](reassessment-frozen-assumption.md)을 나눈다. 명시적으로 고정된 계약은 유지한다. |
+| 구현 또는 리뷰 의뢰에서 기준이 빠졌다 | [기준 전달](standard-not-delivered-to-delegates.md)에서 실제 수신·열람·적용을 구분한다. |
+
+사례나 조회 방식을 수정하면 같은 뜻의 다른 표현과 혼동하기 쉬운 반례를 새 문맥에서 확인한다. 선택한 파일·근거·다음 행동을 기대 결과와 대조한다. 누락이 있으면 조회, 의뢰문 전달, 담당자의 적용 중 어디서 빠졌는지 구분한다. 수동으로 전달한 결과를 자동 첨부 성공으로 기록하지 않는다.
 
 ## 등록과 소유권
 
